@@ -1,0 +1,22 @@
+{
+    "licenseKey": "TAHA-PRO-1263A860",
+    "serverSettings": {
+        "websocketUrl": "ws:\/\/127.0.0.1:8080",
+        "apiEndpoint": "\/api\/v1"
+    },
+    "database": {
+        "host": "localhost",
+        "name": "asaf",
+        "user": "admin",
+        "pass": "admin"
+    },
+    "admin": {
+        "username": "admin",
+        "password": "hashed_password_placeholder"
+    },
+    "gameSettings": {
+        "siteName": "\u0634\u0633\u06cc\u0633\u0634",
+        "minBet": 0.1,
+        "maxBet": 100
+    }
+}

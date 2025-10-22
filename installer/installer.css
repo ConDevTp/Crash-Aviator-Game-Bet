@@ -1,0 +1,299 @@
+/* installer/installer.css - Final Bulletproof Version */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg-dark: #1a202c;
+  --bg-light: #2d3748;
+  --border-color: #4a5568;
+  --text-primary: #e2e8f0;
+  --text-secondary: #a0aec0;
+  --accent-primary: #3182ce;
+  --accent-primary-hover: #2b6cb0;
+  --status-ok: #38a169;
+  --status-fail: #e53e3e;
+  --status-info: #3182ce;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+.installer-wrapper {
+  width: 950px;
+  max-width: 95%;
+  height: 650px;
+  background-color: var(--bg-light);
+  border-radius: 8px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-dark);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+}
+.steps-nav ul {
+  list-style: none;
+}
+.steps-nav li {
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  color: var(--text-secondary);
+  position: relative;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+}
+.steps-nav li.active {
+  background-color: rgba(49, 130, 206, 0.2);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-left-color: var(--accent-primary);
+}
+.steps-nav li.done {
+  color: var(--status-ok);
+}
+.steps-nav li.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.step-icon {
+  display: inline-block;
+  width: 24px;
+  text-align: center;
+  font-weight: 600;
+  margin-right: 12px;
+  font-size: 16px;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+}
+.content-header {
+  margin-bottom: 25px;
+}
+.content-header h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.content-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.message {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  border: 1px solid;
+  line-height: 1.6;
+}
+.message.error {
+  background-color: rgba(229, 62, 62, 0.2);
+  border-color: var(--status-fail);
+  color: #fed7d7;
+}
+.message.success {
+  background-color: rgba(56, 161, 105, 0.2);
+  border-color: var(--status-ok);
+  color: #c6f6d5;
+}
+.message.info {
+  background-color: rgba(49, 130, 206, 0.2);
+  border-color: var(--status-info);
+  color: #bee3f8;
+}
+
+.form-actions {
+  margin-top: 30px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  text-align: right;
+}
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--border-color);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.button.primary {
+  background-color: var(--accent-primary);
+}
+.button.primary:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+input[readonly] {
+  background-color: #353f54;
+}
+
+.license-box {
+  height: 150px;
+  overflow-y: scroll;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.scan-results {
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+}
+.check-item {
+  display: flex;
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  align-items: center;
+}
+.check-item:last-child {
+  border-bottom: none;
+}
+.check-label {
+  flex-grow: 1;
+  color: var(--text-secondary);
+}
+.check-value {
+  font-weight: 500;
+  margin-right: 15px;
+}
+.check-status {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.check-status.ok {
+  background-color: var(--status-ok);
+}
+.check-status.fail {
+  background-color: var(--status-fail);
+}
+
+.live-log {
+  background-color: #0c0f14;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 15px;
+  height: 300px;
+  overflow-y: auto;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+.log-entry {
+  margin-bottom: 5px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.log-time {
+  color: #6c757d;
+  margin-right: 10px;
+}
+.log-entry.ok {
+  color: var(--status-ok);
+}
+.log-entry.fail {
+  color: var(--status-fail);
+}
+.log-entry.info {
+  color: var(--status-info);
+}
+
+.progress-bar-container {
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 3px;
+  margin-top: 15px;
+}
+.progress-bar {
+  width: 0%;
+  height: 10px;
+  background-color: var(--accent-primary);
+  border-radius: 3px;
+  transition: width 0.3s ease-out;
+}
+
+#preflight-animation {
+  text-align: center;
+  padding: 50px 0;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  margin: 0 auto 20px auto;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
